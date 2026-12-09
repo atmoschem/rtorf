@@ -5,8 +5,6 @@
 - **Sergio Ibarra-Espinosa**. Author, maintainer.
   [](https://orcid.org/0000-0002-3162-1905)
 
-- **Lei Hu**. Contributor. [](https://orcid.org/0000-0002-5624-3832)
-
 ## Citation
 
 Source:
