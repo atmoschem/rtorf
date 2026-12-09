@@ -3,16 +3,11 @@ Type: Package
 Title: Observations, Footprints and Receptors ('rtorf') and HYSPLIT Configuration Tools
 Version: 4.5.0
 Authors@R: 
-    c(person(given = "Sergio", 
-             family = "Ibarra-Espinosa",
-             role = c("aut", "cre"),
-             email = "zergioibarra@gmail.com",
-             comment = c(ORCID = "0000-0002-3162-1905")),
-      person(given = "Lei", 
-             family = "Hu", 
-             role = "ctb", 
-             email = "lei.hu@noaa.gov",
-             comment = c(ORCID = "0000-0002-5624-3832")))
+    person(given = "Sergio", 
+           family = "Ibarra-Espinosa",
+           role = c("aut", "cre"),
+           email = "zergioibarra@gmail.com",
+           comment = c(ORCID = "0000-0002-3162-1905"))
 Description: Ingest, process, and visualize atmospheric observation data, 
     specifically tailored for the NOAA Global Monitoring Laboratory (GML) 
     ObsPack GLOBALView+ products <https://gml.noaa.gov/ccgg/obspack/index.html>. 

@@ -25,8 +25,3 @@ Useful links:
 
 **Maintainer**: Sergio Ibarra-Espinosa <zergioibarra@gmail.com>
 ([ORCID](https://orcid.org/0000-0002-3162-1905))
-
-Other contributors:
-
-- Lei Hu <lei.hu@noaa.gov>
-  ([ORCID](https://orcid.org/0000-0002-5624-3832)) \[contributor\]

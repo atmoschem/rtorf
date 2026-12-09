@@ -22,10 +22,5 @@ Useful links:
 \author{
 \strong{Maintainer}: Sergio Ibarra-Espinosa \email{zergioibarra@gmail.com} (\href{https://orcid.org/0000-0002-3162-1905}{ORCID})
 
-Other contributors:
-\itemize{
-  \item Lei Hu \email{lei.hu@noaa.gov} (\href{https://orcid.org/0000-0002-5624-3832}{ORCID}) [contributor]
-}
-
 }
 \keyword{internal}
