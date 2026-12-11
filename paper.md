@@ -55,11 +55,11 @@ During the 21st Conference of Parties (COP21), the Paris
 Accord was established as a multilateral effort to reduce greenhouse emissions
 in order to limit the temperature increment to 1.5 degrees
 [@rhodes20162015]. 
-Methane is a greenhouse gas responsible for half of the 
-temperature increase since preindustrial levels.
+Methane is the second largest contributor, after carbon dioxide, to the
+radiative forcing of long-lived greenhouse gases [@aggi].
 Furthermore, methane has a 9 year lifetime and a
 global warming potential of 30 over 100 years [@epagwp], with
-a current global radiative forcing of 0.650 $Wm^{-2}$ [@aggi].
+an effective radiative forcing of 0.57 W m$^{-2}$ in 2025 [@aggi].
 Hence, in the 26th version of the COP conference 
 [@hunter2021glasgow], the 
 Global Methane Pledge was signed with the aim of reducing at least 
@@ -68,7 +68,7 @@ the U.S. as one of the initial parties [@wh]. Therefore, monitoring $CH_4$ obser
 emissions and sinks has become critical. NOAA 
 ObsPack data has been used to 
 support many studies. For instance, 
-the global methane budget for the year 2017 was 596 $Tgy^{-1}$,
+the global methane budget for the year 2017 was 596 Tg yr$^{-1}$,
 in agreement with other studies
 [@saunois2020global;@saunois2016global].
 @lu2021global characterized global methane emissions 
@@ -156,7 +156,7 @@ online diagram of the package[^2].
 
 
 ``` r
-remotes::install_github("ibarraespinosa/rtorf")
+remotes::install_github("atmoschem/rtorf")
 ```
 
 
@@ -166,11 +166,13 @@ remotes::install_github("ibarraespinosa/rtorf")
 process ObsPack files. The general process 
 consists of creating a 
 summary of the ObsPack files, reading them in an iteration process, 
-filtering and generating another output. As the $CH_4$ ObsPack GLOBALVIEWplus 5.1,
+filtering and generating another output. As the $CH_4$ ObsPack GLOBALVIEWplus 6.0,
 the product used in this manuscript, includes a dataid, we produced
-a guide for each of them available at https://ibarraespinosa.github.io/rtorf.
+a guide for each of them available at https://atmoschem.github.io/rtorf.
 Then, in this manuscript we present the processing of `aircraft-insitu`.
-The ObsPack product in this case is `obspack_ch4_1_GLOBALVIEWplus_v5.1_2023-03-08`.
+The ObsPack product in this case is `obspack_ch4_1_GLOBALVIEWplus_v6.0_2023-12-01`.
+
+
 
 ## Summary 
 
@@ -187,29 +189,38 @@ library(data.table)
 cate = c("aircraft-pfp","aircraft-insitu", "aircraft-flask", 
          "surface-insitu", "surface-flask", "surface-pfp", "tower-insitu", 
          "aircore", "shipboard-insitu","shipboard-flask") 
+```
 
-obs <- "Z:/obspack/obspack_ch4_1_GLOBALVIEWplus_v5.1_2023-03-08/data/nc/"
+
+``` r
+obs <- "obspack_ch4_1_GLOBALVIEWplus_v6.0_2023-12-01/data/nc/"
+```
+
+
+
+
+``` r
 index <- obs_summary(obs = obs, 
                      categories = cate)
 ```
 
 ```
-## Number of files of index: 429
+## Number of files of index: 479
 ##               sector     N
 ##               <char> <int>
-##  1:     aircraft-pfp    40
-##  2:  aircraft-insitu    15
+##  1:     aircraft-pfp    42
+##  2:  aircraft-insitu    17
 ##  3:    surface-flask   106
-##  4:   surface-insitu   174
+##  4:   surface-insitu   121
 ##  5:   aircraft-flask     4
 ##  6:          aircore     1
 ##  7:      surface-pfp    33
-##  8:     tower-insitu    51
+##  8:     tower-insitu   150
 ##  9:  shipboard-flask     4
 ## 10: shipboard-insitu     1
-## 11:    Total sectors   429
-## Detected 190 files with agl
-## Detected 239 files without agl
+## 11:    Total sectors   479
+## Detected 203 files with agl
+## Detected 276 files without agl
 ```
 
 Once the index of files is built, we can read each file. As we are directing to the
@@ -236,25 +247,27 @@ df <- obs_read_nc(index = index, categories = datasetid,
 ## 1: ch4_above_aircraft-insitu_1_allvalid.nc
 ## 2: ch4_act_aircraft-insitu_428_allvalid-b200.nc
 ## 3: ch4_act_aircraft-insitu_428_allvalid-c130.nc
-## 4: ch4_cob2003b_aircraft-insitu_59_allvalid.nc
-## 5: ch4_eco_aircraft-insitu_1_allvalid.nc
-## 6: ch4_hip_aircraft-insitu_59_allvalid.nc
-## 7: ch4_iagos-caribic_aircraft-insitu_457_allvalid.nc
-## 8: ch4_korus-aq_aircraft-insitu_428_allvalid-dc8.nc
-## 9: ch4_man_aircraft-insitu_1_allvalid.nc
-## 10: ch4_orc_aircraft-insitu_3_allvalid-merge10.nc
-## 11: ch4_seac4rs_aircraft-insitu_428_allvalid-ER2.nc
-## 12: ch4_seac4rs_aircraft-insitu_428_allvalid-dc8.nc
-## 13: ch4_start08_aircraft-insitu_59_allvalid.nc
-## 14: ch4_tom_aircraft-insitu_1_allvalid.nc
-## 15: ch4_ugd_aircraft-insitu_1_allvalid.nc
+## 4: ch4_ajax_aircraft-insitu_429_allvalid.nc
+## 5: ch4_cob2003b_aircraft-insitu_59_allvalid.nc
+## 6: ch4_eco_aircraft-insitu_1_allvalid.nc
+## 7: ch4_hip_aircraft-insitu_59_allvalid.nc
+## 8: ch4_iagos-caribic_aircraft-insitu_457_allvalid.nc
+## 9: ch4_iagos-core_aircraft-insitu_45_allvalid.nc
+## 10: ch4_korus-aq_aircraft-insitu_428_allvalid-dc8.nc
+## 11: ch4_man_aircraft-insitu_1_allvalid.nc
+## 12: ch4_orc_aircraft-insitu_3_allvalid-merge10.nc
+## 13: ch4_seac4rs_aircraft-insitu_428_allvalid-ER2.nc
+## 14: ch4_seac4rs_aircraft-insitu_428_allvalid-dc8.nc
+## 15: ch4_start08_aircraft-insitu_59_allvalid.nc
+## 16: ch4_tom_aircraft-insitu_1_allvalid.nc
+## 17: ch4_ugd_aircraft-insitu_1_allvalid.nc
 ```
 
-The resulting `data.table` contains 59 columns and 
-2041758 observations. 
-Furthermore, the size of the `data.table` is 1430.7 Mb.
+The resulting `data.table` contains 60 columns and 
+3,158,223 observations. 
+Furthermore, the size of the `data.table` is 2179.8 Mb.
 The data includes observations between 2003 and 
-2021. Now we can define some parameters to filter our data,
+2022. Now we can define some parameters to filter our data,
 like the year 2020 and spatially data below 8000 meters above sea level (masl) and
 focused over North America. Nevertheless, it can be modified for any region.
 
@@ -264,9 +277,9 @@ df <- df[year == 2020 & altitude_final < 8000 & latitude < 80 &
            latitude > 10 & longitude < -50 & longitude > -170]
 ```
 
-Now we have a `data.table` that contains 59 columns and 
-236 observations. The size of the `data.table` is 
-0.2 Mb. Sometimes the data can already be
+Now we have a `data.table` that contains 60 columns and 
+13,497 observations. The size of the `data.table` is 
+8.5 Mb. Sometimes the data can already be
 filtered every 20 seconds or for a different period of time.
 However, raw data can be available on a second-by-second basis. 
 In this case we may need to aggregate data. In this example, we can add a column
@@ -378,9 +391,11 @@ will be submitted soon.
 ``` r
 x <- df3
 x$ch4 <- x$value*1e+9
-obs_plot(x, time = "ch4",  y = "altitude_final",  colu = "month", 
+obs_plot(x, time = "ch4",  y = "altitude_final",  colu = "month", n = c(1, 3),
          type = "b",  xlab = expression(CH[4]~ppb),  ylab = "altitude (m)")
 ```
+
+
 
 \begin{figure}
 
@@ -388,7 +403,7 @@ obs_plot(x, time = "ch4",  y = "altitude_final",  colu = "month",
 
 }
 
-\caption{Example visualizations generated by a) Time series of CH4 concentrations for the IAGOS site on March 2, 2020. (b) Vertical profiles of CH4 concentrations from January (labeled '1') and March (labeled '3') 2020, illustrating the package's ability to compare different time periods.}\label{fig:unnamed-chunk-9}
+\caption{Example visualizations generated by a) Time series of CH4 concentrations for the IAGOS site on March 2, 2020. (b) Vertical profiles of CH4 concentrations from January (labeled '1') and March (labeled '3') 2020, illustrating the package's ability to compare different time periods.}\label{fig:unnamed-chunk-1}
 \end{figure}
 
 # HYSPLIT
@@ -402,10 +417,10 @@ and run using `rslurm` for parallel processing[^4]. This capability is particula
 We are currently porting `rtorf` to Python into a package named `pytorf`[^5].
 
 [^1]: https://gml.noaa.gov/
-[^2]: https://gitdiagram.com/ibarraespinosa/rtorf
-[^3]: https://csvy.org/
-[^4]: https://ibarraespinosa.github.io/rtorf/articles/hysplit.html
-[^5]: https://github.com/ibarraespinosa/pytorf
+[^2]: https://gitdiagram.com/atmoschem/rtorf
+[^3]: https://github.com/csvy/csvy.github.io
+[^4]: https://atmoschem.github.io/rtorf/articles/hysplit.html
+[^5]: https://github.com/atmoschem/pytorf
 
 # Acknowledgements
 
