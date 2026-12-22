@@ -6,7 +6,7 @@ Authors@R:
     person(given = "Sergio", 
            family = "Ibarra-Espinosa",
            role = c("aut", "cre"),
-           email = "zergioibarra@gmail.com",
+           email = "sergioibarraespinosa@gmail.com",
            comment = c(ORCID = "0000-0002-3162-1905"))
 Description: Ingest, process, and visualize atmospheric observation data, 
     specifically tailored for the NOAA Global Monitoring Laboratory (GML) 

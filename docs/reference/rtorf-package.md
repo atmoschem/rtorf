@@ -23,5 +23,5 @@ Useful links:
 
 ## Author
 
-**Maintainer**: Sergio Ibarra-Espinosa <zergioibarra@gmail.com>
+**Maintainer**: Sergio Ibarra-Espinosa <sergioibarraespinosa@gmail.com>
 ([ORCID](https://orcid.org/0000-0002-3162-1905))
