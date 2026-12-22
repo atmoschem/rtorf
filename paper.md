@@ -175,23 +175,6 @@ index <- obs_summary(obs = obs,
                      categories = cate)
 ```
 
-    ## Number of files of index: 479
-    ##               sector     N
-    ##               <char> <int>
-    ##  1:     aircraft-pfp    42
-    ##  2:  aircraft-insitu    17
-    ##  3:    surface-flask   106
-    ##  4:   surface-insitu   121
-    ##  5:   aircraft-flask     4
-    ##  6:          aircore     1
-    ##  7:      surface-pfp    33
-    ##  8:     tower-insitu   150
-    ##  9:  shipboard-flask     4
-    ## 10: shipboard-insitu     1
-    ## 11:    Total sectors   479
-    ## Detected 203 files with agl
-    ## Detected 276 files without agl
-
 Once the index of files is built, we can read each file. As we are
 directing to the nc directory in ObsPack, with NetCDF files inside, we
 use the function `obs_read_nc`. This function dumps the NetCDF
@@ -201,9 +184,9 @@ many columns, we used the argument `att` equal to FALSE, which is the
 default. In ground-based datasetid the `solar_time` array is available.
 This is useful to select specific observations; for more information
 check the site documentation. At the moment, this array is not available
-for aircraft observations, hence we select `FALSE`. In this case, we
-select `verbose` equal to `TRUE` to see the name of the files being
-read.
+for aircraft observations, hence we select `FALSE`. The argument
+`verbose` is set to `TRUE` to report the name of each file as it is
+read; the printed output is not shown here.
 
 ``` r
 
@@ -211,25 +194,6 @@ datasetid <- "aircraft-insitu"
 df <- obs_read_nc(index = index, categories = datasetid,
                   att = FALSE, solar_time = FALSE, verbose = TRUE)
 ```
-
-    ## Searching aircraft-insitu...
-    ## 1: ch4_above_aircraft-insitu_1_allvalid.nc
-    ## 2: ch4_act_aircraft-insitu_428_allvalid-b200.nc
-    ## 3: ch4_act_aircraft-insitu_428_allvalid-c130.nc
-    ## 4: ch4_ajax_aircraft-insitu_429_allvalid.nc
-    ## 5: ch4_cob2003b_aircraft-insitu_59_allvalid.nc
-    ## 6: ch4_eco_aircraft-insitu_1_allvalid.nc
-    ## 7: ch4_hip_aircraft-insitu_59_allvalid.nc
-    ## 8: ch4_iagos-caribic_aircraft-insitu_457_allvalid.nc
-    ## 9: ch4_iagos-core_aircraft-insitu_45_allvalid.nc
-    ## 10: ch4_korus-aq_aircraft-insitu_428_allvalid-dc8.nc
-    ## 11: ch4_man_aircraft-insitu_1_allvalid.nc
-    ## 12: ch4_orc_aircraft-insitu_3_allvalid-merge10.nc
-    ## 13: ch4_seac4rs_aircraft-insitu_428_allvalid-ER2.nc
-    ## 14: ch4_seac4rs_aircraft-insitu_428_allvalid-dc8.nc
-    ## 15: ch4_start08_aircraft-insitu_59_allvalid.nc
-    ## 16: ch4_tom_aircraft-insitu_1_allvalid.nc
-    ## 17: ch4_ugd_aircraft-insitu_1_allvalid.nc
 
 The resulting `data.table` contains 60 columns and 3,158,223
 observations. Furthermore, the size of the `data.table` is 2179.8 Mb.
@@ -261,11 +225,6 @@ mandatory name `key_time`, which will be used to aggregate data with
 df <- obs_addtime(df)
 ```
 
-    ## Adding timeUTC
-    ## Adding timeUTC_start
-    ## Adding timeUTC_end
-    ## Found time_interval
-
 ``` r
 
 df$sec2 <- obs_freq(x = df$second,
@@ -275,10 +234,6 @@ df$key_time <- ISOdatetime(year = df$year, month = df$month, day = df$day,
                            tz = "UTC")
 df[1, c("timeUTC", "key_time")]
 ```
-
-    ##                timeUTC            key_time
-    ##                 <POSc>              <POSc>
-    ## 1: 2020-01-08 22:59:55 2020-01-08 22:59:40
 
 Now we can aggregate the data using the function `obs_agg`. The argument
 cols indicates which columns will be averaged. Then, we add local time
@@ -293,8 +248,6 @@ df2 <- obs_agg(df,
                          "pressure", "u", "v", "temperature",
                          "type_altitude"))
 ```
-
-    ## Adding time
 
 ``` r
 
