@@ -372,6 +372,65 @@ quantifications and atmospheric model evaluations.
 We are currently porting `rtorf` to Python into a package named
 `pytorf`[^5].
 
+# State of the field
+
+NOAA distributes ObsPack products with format documentation and example
+readers \[@masarie2014obspack\]. The readers are tied to one product
+version and one file type, and the analyst still reconciles variable
+names, timestamps and altitude conventions across the ten `datasetid`
+categories. On the transport side, HYSPLIT \[@stein2015noaa\] and STILT
+\[@lin2003near\] compute trajectories and footprints from a receptor
+supplied by hand. The gap is the join, and it is usually closed with
+per-project scripts that are rarely written down. `rtorf` closes it
+without replacing either end: it implements no transport model, and each
+stage is exposed separately so a group already running HYSPLIT or STILT
+can adopt one part.
+
+# Software design
+
+*Long tables.* Every reader returns a long-format `data.table` \[@dt\],
+which keeps second-scale aircraft records in memory and lets one
+filtering expression cover all sectors.
+
+*Altitude reference.* Headers report height above ground in some
+categories and above sea level in others. `rtorf` resolves the reference
+into `altitude_final` and `type_altitude`, and falls back to a
+documented rule when the header value is missing rather than assuming a
+convention silently.
+
+*Time resolution.* Local and solar time follow a hierarchy: the
+`solar_time` array when the product provides it, then the site
+`site_utc2lst` metadata, then an approximation from longitude.
+
+*Footprints.* `PARTICLE.DAT` can be gridded by histogram or kernel
+density estimation, or replaced by the HYSPLIT binary concentration
+output, which conserves mass by construction and removes the bin width
+or bandwidth choice. Control, setup and ASCDATA files are written by
+functions,
+[`obs_footname()`](https://atmoschem.github.io/rtorf/reference/obs_footname.md)
+makes each output traceable to its observation, and `rslurm` dispatches
+runs. The package has a testthat suite, continuous integration, a
+changelog and one worked article per measurement sector.
+
+# Research impact statement
+
+`rtorf` is used in the author’s research to process the NOAA CH4 ObsPack
+GLOBALVIEWplus product and to prepare HYSPLIT footprint runs. Realized
+impact at the time of writing is concentrated in the author’s group. The
+signals JOSS asks of a single-author project are present: public since
+April 2023 with 225 commits, MIT licence, continuous integration, a test
+suite, a changelog, and a worked article for every measurement sector at
+<https://atmoschem.github.io/rtorf>.
+
+# AI usage disclosure
+
+Generative AI tools were used for code assistance and for editing and
+language improvement in this manuscript. The author defined the scope,
+the design and the scientific decisions. AI-assisted code was exercised
+by the test suite and the continuous integration build, and AI-assisted
+text was checked against the behaviour of the software and the cited
+literature.
+
 # Acknowledgements
 
 The author thanks Lei Hu (NOAA Global Monitoring Laboratory) for her

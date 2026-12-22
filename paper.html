@@ -190,6 +190,25 @@ lt = UTC + longitude/15 * 60 * 60
 </div>
 </div>
 <div class="section level1">
+<h1 id="state-of-the-field">State of the field<a class="anchor" aria-label="anchor" href="#state-of-the-field"></a></h1>
+<p>NOAA distributes ObsPack products with format documentation and example readers [@masarie2014obspack]. The readers are tied to one product version and one file type, and the analyst still reconciles variable names, timestamps and altitude conventions across the ten <code>datasetid</code> categories. On the transport side, HYSPLIT [@stein2015noaa] and STILT [@lin2003near] compute trajectories and footprints from a receptor supplied by hand. The gap is the join, and it is usually closed with per-project scripts that are rarely written down. <code>rtorf</code> closes it without replacing either end: it implements no transport model, and each stage is exposed separately so a group already running HYSPLIT or STILT can adopt one part.</p>
+</div>
+<div class="section level1">
+<h1 id="software-design">Software design<a class="anchor" aria-label="anchor" href="#software-design"></a></h1>
+<p><em>Long tables.</em> Every reader returns a long-format <code>data.table</code> [@dt], which keeps second-scale aircraft records in memory and lets one filtering expression cover all sectors.</p>
+<p><em>Altitude reference.</em> Headers report height above ground in some categories and above sea level in others. <code>rtorf</code> resolves the reference into <code>altitude_final</code> and <code>type_altitude</code>, and falls back to a documented rule when the header value is missing rather than assuming a convention silently.</p>
+<p><em>Time resolution.</em> Local and solar time follow a hierarchy: the <code>solar_time</code> array when the product provides it, then the site <code>site_utc2lst</code> metadata, then an approximation from longitude.</p>
+<p><em>Footprints.</em> <code>PARTICLE.DAT</code> can be gridded by histogram or kernel density estimation, or replaced by the HYSPLIT binary concentration output, which conserves mass by construction and removes the bin width or bandwidth choice. Control, setup and ASCDATA files are written by functions, <code><a href="reference/obs_footname.html">obs_footname()</a></code> makes each output traceable to its observation, and <code>rslurm</code> dispatches runs. The package has a testthat suite, continuous integration, a changelog and one worked article per measurement sector.</p>
+</div>
+<div class="section level1">
+<h1 id="research-impact-statement">Research impact statement<a class="anchor" aria-label="anchor" href="#research-impact-statement"></a></h1>
+<p><code>rtorf</code> is used in the author’s research to process the NOAA CH4 ObsPack GLOBALVIEWplus product and to prepare HYSPLIT footprint runs. Realized impact at the time of writing is concentrated in the author’s group. The signals JOSS asks of a single-author project are present: public since April 2023 with 225 commits, MIT licence, continuous integration, a test suite, a changelog, and a worked article for every measurement sector at <a href="https://atmoschem.github.io/rtorf" class="uri">https://atmoschem.github.io/rtorf</a>.</p>
+</div>
+<div class="section level1">
+<h1 id="ai-usage-disclosure">AI usage disclosure<a class="anchor" aria-label="anchor" href="#ai-usage-disclosure"></a></h1>
+<p>Generative AI tools were used for code assistance and for editing and language improvement in this manuscript. The author defined the scope, the design and the scientific decisions. AI-assisted code was exercised by the test suite and the continuous integration build, and AI-assisted text was checked against the behaviour of the software and the cited literature.</p>
+</div>
+<div class="section level1">
 <h1 id="acknowledgements">Acknowledgements<a class="anchor" aria-label="anchor" href="#acknowledgements"></a></h1>
 <p>The author thanks Lei Hu (NOAA Global Monitoring Laboratory) for her contribution to configuring the receptor sites, aircraft tracks and tower locations used in the HYSPLIT footprint simulations.</p>
 <p>This project is funded by the NOAA Climate Program Office AC4 and COM programs (NA21OAR4310233 / NA21OAR4310234). This research was supported by NOAA cooperative agreement NA22OAR4320151. Also, thanks to Arlyn Andrews, John Miller, Kenneth Schuldt, Kirk Thoning and Andy Jacobson from NOAA GML.</p>
