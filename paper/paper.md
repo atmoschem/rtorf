@@ -153,7 +153,6 @@ operating systems. To get a general view of `rtorf`, the reader can view the
 online diagram of the package[^2].
 
 
-
 ``` r
 remotes::install_github("atmoschem/rtorf")
 ```
@@ -170,7 +169,6 @@ the product used in this manuscript, includes a dataid, we produced
 a guide for each of them available at https://atmoschem.github.io/rtorf.
 Then, in this manuscript we present the processing of `aircraft-insitu`.
 The ObsPack product in this case is `obspack_ch4_1_GLOBALVIEWplus_v6.0_2023-12-01`.
-
 
 
 ## Summary 
@@ -196,31 +194,11 @@ obs <- "obspack_ch4_1_GLOBALVIEWplus_v6.0_2023-12-01/data/nc/"
 ```
 
 
-
-
 ``` r
 index <- obs_summary(obs = obs, 
                      categories = cate)
 ```
 
-```
-## Number of files of index: 479
-##               sector     N
-##               <char> <int>
-##  1:     aircraft-pfp    42
-##  2:  aircraft-insitu    17
-##  3:    surface-flask   106
-##  4:   surface-insitu   121
-##  5:   aircraft-flask     4
-##  6:          aircore     1
-##  7:      surface-pfp    33
-##  8:     tower-insitu   150
-##  9:  shipboard-flask     4
-## 10: shipboard-insitu     1
-## 11:    Total sectors   479
-## Detected 203 files with agl
-## Detected 276 files without agl
-```
 
 Once the index of files is built, we can read each file. As we are directing to the
 nc directory in ObsPack, with NetCDF files inside, we use the function 
@@ -231,8 +209,9 @@ the argument `att` equal to FALSE, which is the default.
 In ground-based datasetid the `solar_time` array is available.
 This is useful to select specific observations; for more information check
 the site documentation. At the moment, this array is not available for aircraft
-observations, hence we select `FALSE`. In this case, we select `verbose` equal
-to `TRUE` to see the name of the files being read.
+observations, hence we select `FALSE`. The argument `verbose` is set to `TRUE`
+to report the name of each file as it is read; the printed output is not shown
+here.
 
 
 ``` r
@@ -241,26 +220,6 @@ df <- obs_read_nc(index = index, categories = datasetid,
                   att = FALSE, solar_time = FALSE, verbose = TRUE)
 ```
 
-```
-## Searching aircraft-insitu...
-## 1: ch4_above_aircraft-insitu_1_allvalid.nc
-## 2: ch4_act_aircraft-insitu_428_allvalid-b200.nc
-## 3: ch4_act_aircraft-insitu_428_allvalid-c130.nc
-## 4: ch4_ajax_aircraft-insitu_429_allvalid.nc
-## 5: ch4_cob2003b_aircraft-insitu_59_allvalid.nc
-## 6: ch4_eco_aircraft-insitu_1_allvalid.nc
-## 7: ch4_hip_aircraft-insitu_59_allvalid.nc
-## 8: ch4_iagos-caribic_aircraft-insitu_457_allvalid.nc
-## 9: ch4_iagos-core_aircraft-insitu_45_allvalid.nc
-## 10: ch4_korus-aq_aircraft-insitu_428_allvalid-dc8.nc
-## 11: ch4_man_aircraft-insitu_1_allvalid.nc
-## 12: ch4_orc_aircraft-insitu_3_allvalid-merge10.nc
-## 13: ch4_seac4rs_aircraft-insitu_428_allvalid-ER2.nc
-## 14: ch4_seac4rs_aircraft-insitu_428_allvalid-dc8.nc
-## 15: ch4_start08_aircraft-insitu_59_allvalid.nc
-## 16: ch4_tom_aircraft-insitu_1_allvalid.nc
-## 17: ch4_ugd_aircraft-insitu_1_allvalid.nc
-```
 
 The resulting `data.table` contains 60 columns and 
 3,158,223 observations. 
@@ -294,13 +253,6 @@ will be used to aggregate data with "POSIXct" class, but every 20 seconds.
 df <- obs_addtime(df)
 ```
 
-```
-## Adding timeUTC
-## Adding timeUTC_start
-## Adding timeUTC_end
-## Found time_interval
-```
-
 
 ``` r
 df$sec2 <- obs_freq(x = df$second,
@@ -311,11 +263,6 @@ df$key_time <- ISOdatetime(year = df$year, month = df$month, day = df$day,
 df[1, c("timeUTC", "key_time")]
 ```
 
-```
-##                timeUTC            key_time
-##                 <POSc>              <POSc>
-## 1: 2020-01-08 22:59:55 2020-01-08 22:59:40
-```
 
 Now we can aggregate the data using the function `obs_agg`. The argument cols
 indicates which columns will be averaged. Then, we add local time with the 
@@ -329,10 +276,6 @@ df2 <- obs_agg(df,
                          "latitude", "longitude", "altitude_final",
                          "pressure", "u", "v", "temperature",
                          "type_altitude"))
-```
-
-```
-## Adding time
 ```
 
 
@@ -393,7 +336,6 @@ x$ch4 <- x$value*1e+9
 obs_plot(x, time = "ch4",  y = "altitude_final",  colu = "month", n = c(1, 3),
          type = "b",  xlab = expression(CH[4]~ppb),  ylab = "altitude (m)")
 ```
-
 
 
 \begin{figure}

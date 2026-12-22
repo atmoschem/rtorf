@@ -202,7 +202,7 @@ obs <- "obspack_ch4_1_GLOBALVIEWplus_v6.0_2023-12-01/data/nc/"
 obs <- obs_dir
 ```
 
-```{r summary}
+```{r summary, results = 'hide'}
 index <- obs_summary(obs = obs, 
                      categories = cate)
 ```
@@ -216,10 +216,11 @@ the argument `att` equal to FALSE, which is the default.
 In ground-based datasetid the `solar_time` array is available.
 This is useful to select specific observations; for more information check
 the site documentation. At the moment, this array is not available for aircraft
-observations, hence we select `FALSE`. In this case, we select `verbose` equal
-to `TRUE` to see the name of the files being read.
+observations, hence we select `FALSE`. The argument `verbose` is set to `TRUE`
+to report the name of each file as it is read; the printed output is not shown
+here.
 
-```{r read_air}
+```{r read_air, results = 'hide'}
 datasetid <- "aircraft-insitu"
 df <- obs_read_nc(index = index, categories = datasetid,
                   att = FALSE, solar_time = FALSE, verbose = TRUE)
@@ -251,11 +252,11 @@ We perform this task by cutting time every 20 seconds. Then,
 we add a new column with the mandatory name `key_time`, which 
 will be used to aggregate data with "POSIXct" class, but every 20 seconds.
 
-```{r addtime}
+```{r addtime, results = 'hide'}
 df <- obs_addtime(df)
 ```
 
-```{r keytime}
+```{r keytime, results = 'hide'}
 df$sec2 <- obs_freq(x = df$second,
                     freq = seq(0, 59, 20))
 df$key_time <- ISOdatetime(year = df$year, month = df$month, day = df$day,
